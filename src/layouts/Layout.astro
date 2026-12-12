@@ -5,13 +5,14 @@ interface Props {
 	title: string;
 	siteName: string;
 	siteDescription: string;
+	lang?: string;
 }
 
-const { title, siteName, siteDescription } = Astro.props;
+const { title, siteName, siteDescription, lang = 'en' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

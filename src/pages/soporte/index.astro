@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'Soporte remoto | Tiry dev';
+const siteName = 'tiry-dev';
+const siteDescription = 'Descarga TeamViewer QuickSupport para recibir soporte remoto.';
+
+const downloads = [
+	{
+		name: 'Windows',
+		detail: 'Para Windows 64 bits',
+		href: 'https://download.teamviewer.com/download/TeamViewerQS_x64.exe',
+		icon: 'windows',
+	},
+	{
+		name: 'macOS',
+		detail: 'Para ordenadores Mac',
+		href: 'https://download.teamviewer.com/download/TeamViewerQS.dmg',
+		icon: 'apple',
+	},
+];
+---
+
+<Layout
+	title={title}
+	siteName={siteName}
+	siteDescription={siteDescription}
+	lang="es"
+>
+	<main class="w-full max-w-2xl animate-fade-up px-3 py-8 duration-300">
+		<section class="overflow-hidden rounded-3xl border-2 border-gray-950 bg-white/90 shadow-[8px_8px_0_0_rgb(3_7_18)] backdrop-blur-sm">
+			<div class="border-b-2 border-gray-950 bg-cyan-400 px-6 py-8 text-center sm:px-10">
+				<div class="mx-auto mb-4 grid size-16 place-items-center rounded-2xl border-2 border-gray-950 bg-white shadow-[4px_4px_0_0_rgb(3_7_18)]">
+					<svg aria-hidden="true" class="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<rect x="3" y="4" width="18" height="12" rx="2"></rect>
+						<path d="M8 20h8M12 16v4M8 10h8M8 10l2.5-2.5M8 10l2.5 2.5M16 10l-2.5-2.5M16 10l-2.5 2.5"></path>
+					</svg>
+				</div>
+				<h1 class="font-sora text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">
+					Soporte remoto
+				</h1>
+				<p class="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-800 sm:text-base">
+					Descarga TeamViewer QuickSupport y ábrelo para que podamos ayudarte.
+				</p>
+			</div>
+
+			<div class="p-6 sm:p-10">
+				<p class="mb-5 text-center text-sm font-semibold uppercase tracking-widest text-gray-500">
+					Elige tu sistema
+				</p>
+
+				<div class="grid gap-4 sm:grid-cols-2">
+					{downloads.map((download) => (
+						<a
+							href={download.href}
+							class="group flex items-center gap-4 rounded-2xl border-2 border-gray-950 bg-gray-950 p-5 text-white shadow-[4px_4px_0_0_rgb(6_182_212)] transition hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(6_182_212)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
+							aria-label={`Descargar TeamViewer QuickSupport para ${download.name}`}
+						>
+							<div class="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-gray-950">
+								{download.icon === 'windows' ? (
+									<svg aria-hidden="true" class="size-7" viewBox="0 0 24 24" fill="currentColor">
+										<path d="M3 5.2 10.4 4v7.1H3V5.2Zm8.3-1.4L21 2.4v8.7h-9.7V3.8ZM3 12h7.4v7.1L3 17.9V12Zm8.3 0H21v8.7l-9.7-1.4V12Z"></path>
+									</svg>
+								) : (
+									<svg aria-hidden="true" class="size-8" viewBox="0 0 24 24" fill="currentColor">
+										<path d="M16.7 12.9c0-2.7 2.2-4 2.3-4.1a5 5 0 0 0-3.9-2.1c-1.7-.2-3.2 1-4.1 1-.9 0-2.2-1-3.6-1-1.8 0-3.6 1.1-4.5 2.7-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.5 2.7 1.4-.1 1.9-.9 3.6-.9 1.7 0 2.2.9 3.7.9s2.5-1.3 3.4-2.7a12 12 0 0 0 1.6-3.2 4.7 4.7 0 0 1-3.4-4.2ZM14 5c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.3-1.3 3.6 1.4.1 2.8-.7 3.7-1.6Z"></path>
+									</svg>
+								)}
+							</div>
+							<span class="min-w-0 text-left">
+								<span class="block text-lg font-bold">Descargar para {download.name}</span>
+								<span class="block text-xs text-gray-300">{download.detail}</span>
+							</span>
+						</a>
+					))}
+				</div>
+
+				<div class="mt-8 rounded-2xl bg-gray-100 p-4 text-sm leading-6 text-gray-700">
+					<p><strong class="text-gray-950">Después de descargar:</strong> abre el archivo y comparte el ID y la contraseña que aparecen en pantalla.</p>
+					<p class="mt-2">Solo acepta la conexión cuando reconozcas a la persona que te está ayudando.</p>
+				</div>
+
+				<div class="mt-7 text-center">
+					<a href="/" class="text-sm font-semibold text-gray-700 underline decoration-2 underline-offset-4 transition hover:text-cyan-700">
+						← Volver a inicio
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
