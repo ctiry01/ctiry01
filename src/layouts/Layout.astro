@@ -6,9 +6,18 @@ interface Props {
 	siteName: string;
 	siteDescription: string;
 	lang?: string;
+	backgroundClass?: string;
+	containerClass?: string;
 }
 
-const { title, siteName, siteDescription, lang = 'en' } = Astro.props;
+const {
+	title,
+	siteName,
+	siteDescription,
+	lang = 'en',
+	backgroundClass = 'bg-zinc-100 bg-horizonAnimated bg-cover bg-scroll bg-center bg-no-repeat',
+	containerClass = 'grid min-h-dvh grid-cols-1 place-content-center place-items-center gap-5 p-2',
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -39,10 +48,8 @@ const { title, siteName, siteDescription, lang = 'en' } = Astro.props;
 		/>
 	</head>
 	<body>
-		<div
-			class="bg-zinc-100 bg-horizonAnimated bg-cover bg-scroll bg-center bg-no-repeat"
-		>
-			<div class="grid min-h-dvh grid-cols-1 place-content-center place-items-center gap-5 p-2">
+		<div class={backgroundClass}>
+			<div class={containerClass}>
 				<slot />
 			</div>
 		</div>

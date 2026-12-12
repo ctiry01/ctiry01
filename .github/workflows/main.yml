@@ -36,6 +36,12 @@ jobs:
           --delete
           --exclude "apps/*"
 
+      - name: Deploy apps landing page
+        run: >-
+          aws s3 cp ./dist/apps/index.html
+          s3://${{ secrets.AWS_S3_BUCKET_NAME }}/apps/index.html
+          --content-type "text/html"
+
       - uses: awact/cloudfront-action@master
         env:
           SOURCE_PATH: '/*'
