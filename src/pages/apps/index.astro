@@ -55,7 +55,7 @@ const projects = [
 			<div class="grid gap-6 md:grid-cols-2">
 				{projects.map((project) => (
 					<article class="group overflow-hidden rounded-[2rem] border-2 border-gray-950 bg-[#101747] shadow-[8px_8px_0_0_rgb(3_7_18)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[11px_11px_0_0_rgb(6_182_212)]">
-						<a href={project.href} class="block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500" aria-label={`Descubrir ${project.name}`}>
+						<a href={project.href} target="_blank" rel="noopener noreferrer" class="block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500" aria-label={`Descubrir ${project.name}   (se abre en una pestaña nueva)`}>
 							<div class="relative h-72 overflow-hidden bg-[radial-gradient(circle_at_50%_20%,#263792_0%,#111a57_52%,#090f40_100%)] sm:h-80">
 								<div class="absolute bottom-5 left-5 z-10 rounded-full border border-[#63d995]/60 bg-[#164c3b]/90 px-3 py-1.5 text-xs font-bold text-[#8af3b0]">
 									● {project.status}
