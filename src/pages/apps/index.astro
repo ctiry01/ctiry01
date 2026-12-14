@@ -10,8 +10,9 @@ const projects = [
 		name: 'Kitty Color Sort',
 		description: 'Ordena los gatitos líquidos por colores, completa niveles y llena tu colección.',
 		href: '/apps/kitty-color-sort/',
-		tags: ['Puzzle', 'Casual', 'Web'],
+		tags: ['Puzzle', 'Casual', 'iOS', 'Android'],
 		status: 'Ya disponible',
+		image: '/assets/img/kitty-color-sort.jpg',
 	},
 ];
 ---
@@ -43,7 +44,7 @@ const projects = [
 				<span class="text-cyan-600">grandes ratos.</span>
 			</h1>
 			<p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-gray-700 sm:text-lg">
-				Una colección de juegos y experimentos que construyo por diversión. Entra, prueba y disfruta: funcionan directamente en tu navegador.
+				Una colección de juegos y experimentos que construyo por diversión. Descúbrelos aquí y juega desde su app para iOS y Android.
 			</p>
 		</header>
 
@@ -59,35 +60,21 @@ const projects = [
 			<div class="grid gap-6 md:grid-cols-2">
 				{projects.map((project) => (
 					<article class="group overflow-hidden rounded-[2rem] border-2 border-gray-950 bg-[#101747] shadow-[8px_8px_0_0_rgb(3_7_18)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[11px_11px_0_0_rgb(6_182_212)]">
-						<a href={project.href} class="block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500" aria-label={`Jugar a ${project.name}`}>
+						<a href={project.href} class="block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500" aria-label={`Descubrir ${project.name}`}>
 							<div class="relative h-72 overflow-hidden bg-[radial-gradient(circle_at_50%_20%,#263792_0%,#111a57_52%,#090f40_100%)] sm:h-80">
-								<div class="absolute left-5 top-5 z-10 rounded-full border border-[#63d995]/60 bg-[#164c3b]/90 px-3 py-1.5 text-xs font-bold text-[#8af3b0]">
+								<div class="absolute bottom-5 left-5 z-10 rounded-full border border-[#63d995]/60 bg-[#164c3b]/90 px-3 py-1.5 text-xs font-bold text-[#8af3b0]">
 									● {project.status}
 								</div>
 
-								<div class="absolute inset-x-0 bottom-0 top-12 flex items-end justify-center gap-3 px-8 pb-0" aria-hidden="true">
-									{[
-										['#ffd932', '#35ddaa', '#3034e8'],
-										['#f32c24', '#a251f2', '#55d8ff'],
-										['#35ddaa', '#ffd932', '#f32c24'],
-										['#3034e8', '#55d8ff', '#a251f2'],
-									].map((colors, tubeIndex) => (
-										<div class={`relative w-14 transition duration-500 sm:w-16 ${tubeIndex % 2 === 0 ? 'group-hover:-translate-y-3' : 'group-hover:-translate-y-1'}`}>
-											<div class="mx-auto h-7 w-7 rounded-t-full border-x-4 border-t-4 border-[#3475ca] bg-[#0a1234]"></div>
-											<div class="relative flex h-48 flex-col-reverse overflow-hidden rounded-b-[1.7rem] rounded-t-xl border-4 border-[#3475ca] bg-[#09143d] shadow-[inset_6px_0_12px_rgba(116,189,255,.2),0_10px_15px_rgba(0,0,0,.35)] sm:h-52">
-												{colors.map((color) => (
-													<div class="relative h-1/3 border-t border-white/30" style={`background:${color}`}>
-														<div class="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-[45%] border-2 border-current text-white/60 before:absolute before:-top-1.5 before:left-0 before:size-2 before:rotate-45 before:border-l-2 before:border-t-2 before:border-current after:absolute after:-top-1.5 after:right-0 after:size-2 after:rotate-45 after:border-l-2 after:border-t-2 after:border-current">
-															<span class="absolute left-1.5 top-2 size-0.5 rounded-full bg-current"></span>
-															<span class="absolute right-1.5 top-2 size-0.5 rounded-full bg-current"></span>
-														</div>
-													</div>
-												))}
-												<div class="pointer-events-none absolute left-2 top-4 h-3/4 w-1.5 rounded-full bg-white/20 blur-[1px]"></div>
-											</div>
-										</div>
-									))}
-								</div>
+								<img
+									src={project.image}
+									alt=""
+									width="1200"
+									height="800"
+									loading="lazy"
+									decoding="async"
+									class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+								/>
 								<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#101747] to-transparent"></div>
 							</div>
 
