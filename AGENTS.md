@@ -57,13 +57,19 @@ Debe seguir siendo clara para usuarios poco técnicos e incluir la advertencia d
 
 Landing de proyectos con la misma estética general que `/` y `/soporte/`: fondo horizon claro, bordes negros marcados, superficies blancas y acentos cyan. La identidad visual propia de cada proyecto debe limitarse a su tarjeta. Los proyectos se declaran en el array `projects` situado al principio de `src/pages/apps/index.astro`. Para añadir uno nuevo, añadir un objeto con `name`, `description`, `href`, `tags` y `status`; mantener la cuadrícula responsive y el acceso completo por teclado.
 
-Proyecto publicado actualmente:
+Proyectos publicados actualmente:
 
 - Kitty Color Sort: `/apps/kitty-color-sort/`
 - Es un juego casual de puzles para ordenar líquidos con gatos por colores.
 - Su identidad usa fondo azul noche, acentos amarillos y violetas, tubos de colores y formas redondeadas.
 
-Kitty Color Sort es un proyecto independiente. Sus archivos no están en este repositorio y no deben copiarse, borrarse ni reemplazarse desde aquí.
+- Home Garage: `/apps/home-garage/`
+- App para llevar el mantenimiento de todos los vehículos de casa (historial, avisos por uso o fecha y ajustes). Estado: próximamente en iOS y Android.
+- Su identidad usa azul de marca `#2F6DDF`, acento menta `#7CFFC4`, superficies blancas y una maqueta de móvil con la lista «Lo que toca». Vista previa: `public/assets/img/home-garage.jpg`.
+
+Cada tarjeta toma sus colores de un objeto completo en `themes` (al principio de `src/pages/apps/index.astro`), con clases de Tailwind escritas enteras.
+
+Kitty Color Sort y Home Garage son proyectos independientes. Sus archivos no están en este repositorio y no deben copiarse, borrarse ni reemplazarse desde aquí.
 
 ## Despliegue a S3: regla crítica
 
