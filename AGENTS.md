@@ -65,7 +65,7 @@ Proyectos publicados actualmente:
 
 - Home Garage: `/apps/home-garage/`
 - App para llevar el mantenimiento de todos los vehículos de casa (historial, avisos por uso o fecha y ajustes). Estado: próximamente en iOS y Android.
-- Su identidad usa azul de marca `#2F6DDF`, acento menta `#7CFFC4`, superficies blancas y una maqueta de móvil con la lista «Lo que toca». Vista previa: `public/assets/img/home-garage.jpg`.
+- Su identidad es la de su landing: fondo crema `#FBF8F3`, tinta `#1D1B18`, acento amarillo `#FFC83D`, títulos en Fraunces y texto en Figtree (`@fontsource-variable/*`, importadas solo en `src/pages/apps/index.astro`), logo en `public/assets/svg/icons/home-garage.svg` y etiqueta de estado en tinta con punto amarillo. La vista previa (`public/assets/img/home-garage.jpg`) muestra las tarjetas de «Qué hace»: avisos, contador e historial.
 
 Cada tarjeta toma sus colores de un objeto completo en `themes` (al principio de `src/pages/apps/index.astro`), con clases de Tailwind escritas enteras.
 

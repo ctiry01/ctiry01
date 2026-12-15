@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/figtree';
 import Layout from '../../layouts/Layout.astro';
 
 const title = 'Apps y juegos | Tiry dev';
@@ -12,6 +14,9 @@ const themes = {
 		media: 'bg-[radial-gradient(circle_at_50%_20%,#263792_0%,#111a57_52%,#090f40_100%)]',
 		fade: 'from-[#101747]',
 		status: 'border-[#63d995]/60 bg-[#164c3b]/90 text-[#8af3b0]',
+		dot: '',
+		titleFont: 'font-sora font-extrabold',
+		bodyFont: '',
 		body: 'text-[#f7f5ff]',
 		title: 'text-white',
 		description: 'text-[#aeb4dd]',
@@ -19,15 +24,19 @@ const themes = {
 		tag: 'border-[#3c4caf] bg-[#222b86]/60 text-[#d9ddff]',
 	},
 	homeGarage: {
-		card: 'bg-white hover:shadow-[11px_11px_0_0_rgb(47_109_223)]',
-		media: 'bg-gradient-to-br from-[#2f6ddf] to-[#1d4fb8]',
-		fade: 'from-white',
-		status: 'border-[#1d4fb8]/30 bg-white/95 text-[#1d4fb8]',
-		body: 'text-gray-950',
-		title: 'text-gray-950',
-		description: 'text-slate-600',
-		arrow: 'bg-[#2f6ddf] text-white shadow-[0_5px_0_#1d4fb8]',
-		tag: 'border-[#c9d9f8] bg-[#e9f0fd] text-[#1d4fb8]',
+		// Misma estética que la landing: crema, tinta, acento amarillo, Fraunces + Figtree.
+		card: 'bg-[#fbf8f3] hover:shadow-[11px_11px_0_0_rgb(255_200_61)]',
+		media: 'bg-[#fbf8f3]',
+		fade: 'from-[#fbf8f3]',
+		status: 'border-transparent bg-[#1d1b18] text-[#fbf8f3]',
+		dot: 'text-[#ffc83d]',
+		titleFont: "font-['Fraunces_Variable',Georgia,serif] font-semibold tracking-[-0.02em]",
+		bodyFont: "font-['Figtree_Variable',system-ui,sans-serif]",
+		body: 'text-[#1d1b18]',
+		title: 'text-[#1d1b18]',
+		description: 'text-[#5b554c] text-[1.05rem]',
+		arrow: 'bg-[#ffc83d] text-[#1d1b18] shadow-[0_5px_0_#f2b400]',
+		tag: 'border-[#e8e1d5] bg-white text-[#5b554c]',
 	},
 };
 
@@ -40,17 +49,19 @@ const projects = [
 		status: 'Ya disponible',
 		image: '/assets/img/kitty-color-sort.jpg',
 		emoji: '🐱',
+		logo: '',
 		theme: themes.kitty,
 	},
 	{
 		name: 'Home Garage',
 		description:
-			'El mantenimiento de todos los vehículos de casa, de un vistazo: historial, avisos por km o por fecha y ajustes como la presión de las ruedas.',
+			'Los vehículos de casa, siempre al día. Apunta el mantenimiento en dos toques y te avisa cuando toca, por kilómetros o por fecha.',
 		href: '/apps/home-garage/',
 		tags: ['Mantenimiento', 'Coche', 'Moto', 'Bici', 'iOS', 'Android'],
 		status: 'Próximamente',
 		image: '/assets/img/home-garage.jpg',
-		emoji: '🔧',
+		emoji: '🏡',
+		logo: '/assets/svg/icons/home-garage.svg',
 		theme: themes.homeGarage,
 	},
 ];
@@ -97,7 +108,7 @@ const projects = [
 						<a href={project.href} target="_blank" rel="noopener noreferrer" class="block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cyan-500" aria-label={`Descubrir ${project.name}   (se abre en una pestaña nueva)`}>
 							<div class={`relative h-72 overflow-hidden sm:h-80 ${project.theme.media}`}>
 								<div class={`absolute bottom-5 left-5 z-10 rounded-full border px-3 py-1.5 text-xs font-bold ${project.theme.status}`}>
-									● {project.status}
+									<span class={project.theme.dot}>●</span> {project.status}
 								</div>
 
 								<img
@@ -112,11 +123,15 @@ const projects = [
 								<div class={`absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t to-transparent ${project.theme.fade}`}></div>
 							</div>
 
-							<div class={`p-6 sm:p-8 ${project.theme.body}`}>
+							<div class={`p-6 sm:p-8 ${project.theme.body} ${project.theme.bodyFont}`}>
 								<div class="flex items-start justify-between gap-4">
 									<div>
-										<p class="mb-2 text-2xl" aria-hidden="true">{project.emoji}</p>
-										<h3 class={`font-sora text-2xl font-extrabold sm:text-3xl ${project.theme.title}`}>{project.name}</h3>
+										{project.logo ? (
+											<img src={project.logo} alt="" width="40" height="40" class="mb-3 size-10" />
+										) : (
+											<p class="mb-2 text-2xl" aria-hidden="true">{project.emoji}</p>
+										)}
+										<h3 class={`text-2xl sm:text-3xl ${project.theme.titleFont} ${project.theme.title}`}>{project.name}</h3>
 									</div>
 									<span class={`grid size-12 shrink-0 place-items-center rounded-full text-xl font-black transition group-hover:translate-x-1 ${project.theme.arrow}`}>→</span>
 								</div>
